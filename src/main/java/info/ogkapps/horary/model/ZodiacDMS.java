@@ -86,19 +86,27 @@ public class ZodiacDMS {
 		return "ZodiacDMS [name=" + name + ", degrees=" + degrees + ", minutes=" + minutes + ", seconds=" + seconds
 				+ ", inDegrees=" + inDegrees + "]";
 	}
-	
+
 	public int getFullSeconds() {
-		return ( degrees * 60 + minutes ) * 60 + seconds;
-	}
-	
-	public void setByFullSeconds(int fullSeconds) {
-		
-		if (fullSeconds < 0 || fullSeconds >= 1296000) {
-			throw new NumberFormatException("ZodiacDMS fullSeconds can not be negetive number or greater than 1296000.");
-		}
-		
-		int balSeconds, balMinutes, balDegrees;
-		
+		return (degrees * 60 + minutes) * 60 + seconds;
 	}
 
+	public void setByFullSeconds(int fullSeconds) {
+
+		if (fullSeconds < 0 || fullSeconds >= 1296000) {
+			throw new NumberFormatException(
+					"ZodiacDMS fullSeconds can not be negetive number or greater than 1296000.");
+		}
+
+		int degrees = fullSeconds / 3600;
+		int remainingSeconds = fullSeconds % 3600;
+		int minutes = remainingSeconds / 60;
+		int seconds = remainingSeconds % 60;
+
+		this.degrees = degrees;
+		this.minutes = minutes;
+		this.seconds = seconds;
+		this.inDegrees = fullSeconds / 3600;
+
+	}
 }
