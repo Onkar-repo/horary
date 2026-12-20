@@ -21,9 +21,10 @@ public class ValidationService {
 			throw new RuntimeException("Invalid input : number = " + number + " (It should be an integer number in between 1 to 249)");
 		}
 		try {
-			Instant datetime = Instant.parse(dateTime);	
+			Instant datetime = Instant.parse(dateTime);
+			LOGGER.info(datetime.toString()+" parsed successfully");
 		} catch (DateTimeParseException dtpe) {
-			LOGGER.error(dtpe.getMessage());
+			LOGGER.error("Unable to parse:" + dateTime + " " + dtpe.getMessage());
 			LOGGER.error("Invalid input : datetime = " + dateTime + " (It should be an ISO 8601 date string (e.g. 2026-10-02T06:00:00Z))");
 			throw new RuntimeException("Invalid input : datetime = " + dateTime + " (It should be an ISO 8601 date string (e.g. 2026-10-02T06:00:00Z))");
 		}

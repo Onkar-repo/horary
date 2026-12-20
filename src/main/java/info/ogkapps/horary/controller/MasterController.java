@@ -24,17 +24,18 @@ public class MasterController {
 	}
 
 	@GetMapping("/input")
-	public void acceptDetails(@RequestParam("number") int number, @RequestParam("datetime") String dateTime,
+	public String acceptDetails(@RequestParam("number") int number, @RequestParam("datetime") String dateTime,
 			@RequestParam("lat") double lat, @RequestParam("lon") double lon) {
 		LOGGER.info(
-				"Received data under GET /input with parameters (number={number},datetime={dateTime},lat={lat},lon={lon})",
+				"Received data under GET /input with parameters (number={},datetime={},lat={},lon={})",
 				number, dateTime, lat, lon);
 		validationService.checkValidParams(number, dateTime, lat, lon);
 		LOGGER.info("Passed input validation checks successfully");
 
-		AstroLogicsResponseDTO astroLogicsResponseDTO = astroLogicsClientService.fetch(number, dateTime, lat, lon);
+		AstroLogicsResponseDTO astroLogicsResponseDTO = astroLogicsClientService.fetchHorary(number, dateTime, lat, lon);
 		LOGGER.info("AstroLogicsAPI responded successfully");
 		LOGGER.info("Horary ascendent astroLogicsResponseDTO.data.division.start:"+astroLogicsResponseDTO.data().division().start());
+		return "Received";
 	}
 
 }

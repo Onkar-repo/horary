@@ -1,3 +1,4 @@
+/*
 package info.ogkapps.horary.config;
 
 import java.net.http.HttpClient;
@@ -31,3 +32,4 @@ public class RestClient2Config {
 	}
 
 }
+*/

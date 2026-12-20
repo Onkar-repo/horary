@@ -15,9 +15,8 @@ import org.springframework.web.client.RestClient;
 @Configuration
 public class RestClientConfig {
 
-	@Bean
-	public RestClient doConfigAndReturn(RestClient.Builder builder,
-			@Value("${restclienthorary.base-url}") String baseUrl,
+	@Bean("horaryRestClient")
+	public RestClient doConfigAndReturn(@Value("${restclienthorary.base-url}") String baseUrl,
 			@Value("${restclienthorary.connect-timeout}") Duration connectTimeout,
 			@Value("${restclienthorary.read-timeout}") Duration readTimeout) {
 
@@ -26,7 +25,20 @@ public class RestClientConfig {
 		JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(httpClient);
 		requestFactory.setReadTimeout(readTimeout);
 
-		return builder.baseUrl(baseUrl).requestFactory(requestFactory)
+		return RestClient.builder().baseUrl(baseUrl).requestFactory(requestFactory)
+				.defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE).build();
+	}
+	@Bean("natalRestClient")
+	public RestClient doConfigAndReturn2(@Value("${restclientnatal.base-url}") String baseUrl,
+			@Value("${restclientnatal.connect-timeout}") Duration connectTimeout,
+			@Value("${restclientnatal.read-timeout}") Duration readTimeout) {
+
+		HttpClient httpClient = HttpClient.newBuilder().connectTimeout(connectTimeout).build();
+
+		JdkClientHttpRequestFactory requestFactory = new JdkClientHttpRequestFactory(httpClient);
+		requestFactory.setReadTimeout(readTimeout);
+
+		return RestClient.builder().baseUrl(baseUrl).requestFactory(requestFactory)
 				.defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE).build();
 	}
 
