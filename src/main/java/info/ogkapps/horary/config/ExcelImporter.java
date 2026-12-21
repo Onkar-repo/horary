@@ -1,0 +1,59 @@
+package info.ogkapps.horary.config;
+
+import org.apache.poi.ss.usermodel.*;
+
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+
+public class ExcelImporter {
+
+    public record RowRecord(String number, String start, String end, String lord) {}
+
+    public static List<RowRecord> importSheet(Path excelPath, int sheetIndex) throws Exception {
+        List<RowRecord> rows = new ArrayList<>();
+        DataFormatter formatter = new DataFormatter();
+
+        try (InputStream in = Files.newInputStream(excelPath);
+             Workbook workbook = WorkbookFactory.create(in)) {
+
+            Sheet sheet = workbook.getSheetAt(sheetIndex);
+            Iterator<Row> rowIterator = sheet.iterator();
+
+            if (!rowIterator.hasNext()) {
+                return rows;
+            }
+            rowIterator.next(); // Skip header row
+
+            while (rowIterator.hasNext()) {
+                Row row = rowIterator.next();
+                if (isRowBlank(row, formatter)) {
+                    continue;
+                }
+
+                String number = formatter.formatCellValue(row.getCell(0)).trim();
+                String start = formatter.formatCellValue(row.getCell(1)).trim();
+                String end = formatter.formatCellValue(row.getCell(2)).trim();
+                String lord = formatter.formatCellValue(row.getCell(3)).trim();
+
+                rows.add(new RowRecord(number, start, end, lord));
+            }
+        }
+        return rows;
+    }
+
+    private static boolean isRowBlank(Row row, DataFormatter formatter) {
+        for (Cell cell : row) {
+            if (!formatter.formatCellValue(cell).trim().isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) throws Exception {
+        List<RowRecord> data = importSheet(Path.of("kp_1_to_249_sub_lord_chart-v2.xlsx"), 0);
+        data.forEach(System.out::println);
+    }
+}
