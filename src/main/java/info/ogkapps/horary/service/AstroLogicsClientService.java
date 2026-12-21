@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -22,7 +23,10 @@ public class AstroLogicsClientService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(AstroLogicsClientService.class);
 
 	@Value("${restclienthorary.key:0}")
-	private String KEY;
+	private String KEYH;
+
+	@Value("${restclientnatal.key:0}")
+	private String KEYN;
 
 	public AstroLogicsClientService(@Qualifier("horaryRestClient") RestClient horaryRestClient, @Qualifier("natalRestClient") RestClient natalRestClient) {
 		super();
@@ -34,8 +38,6 @@ public class AstroLogicsClientService {
 	public AstroLogicsResponseDTO fetchHorary(int number, String dateTime, double lat, double lon) {
 
 		LOGGER.info("Firing AstroLogicsAPI to get horary ascendent");
-		System.out.println(KEY);
-		
 		return horaryRestClient.get()
 		        .uri(uriBuilder -> uriBuilder
 		                .path("/v1/kp/horary")
@@ -44,7 +46,7 @@ public class AstroLogicsClientService {
 		                .queryParam("lat", lat)
 		                .queryParam("lon", lon)
 		                .build())
-		        .header(HttpHeaders.AUTHORIZATION, "Bearer " + KEY)
+		        .header(HttpHeaders.AUTHORIZATION, "Bearer " + KEYH)
 		        .retrieve()
 		        .onStatus(HttpStatusCode::is4xxClientError, (req, res) -> {
 		            LOGGER.error("Request failed with status: " + res.getStatusCode() + " ( " + req.getURI() + " )");
@@ -54,7 +56,7 @@ public class AstroLogicsClientService {
 		        .onStatus(HttpStatusCode::is5xxServerError, (req, res) -> {
 		            LOGGER.error("Server failed with status: " + res.getStatusCode() + res.getStatusCode() + " ( "
 		                    + req.getURI() + " )");
-		            throw new RuntimeException("Server failed with status: " + res.getStatusCode() + res.getStatusCode()
+		            throw new RuntimeException("Server failed with status: " + res.getStatusCode()
 		                    + " ( " + req.getURI() + " )");
 		        })
 		        .body(AstroLogicsResponseDTO.class);
@@ -62,6 +64,25 @@ public class AstroLogicsClientService {
 	}
 	
 	public FreeAstroResponseDTO fetchNatal(FreeAstroRequestDTO freeAstroRequestDTO) {
-		return null;
+		
+		LOGGER.info("Firing FreeAstroAPI to get natal ascendent");	
+		return natalRestClient.post()
+		        .uri("/api/v2/vedic/chart")
+		        .contentType(MediaType.APPLICATION_JSON)
+		        .header("x-api-key", KEYN)
+		        .body(freeAstroRequestDTO)
+		        .retrieve()
+		        .onStatus(HttpStatusCode::is4xxClientError, (req, res) -> {
+		            LOGGER.error("Request failed with status: " + res.getStatusCode() + " ( " + req.getURI() + " )");
+		            throw new RuntimeException(
+		                    "Request failed with status: " + res.getStatusCode() + " ( " + req.getURI() + " )");
+		        })
+		        .onStatus(HttpStatusCode::is5xxServerError, (req, res) -> {
+		            LOGGER.error("Server failed with status: " + res.getStatusCode() + res.getStatusCode() + " ( "
+		                    + req.getURI() + " )");
+		            throw new RuntimeException("Server failed with status: " + res.getStatusCode()
+		                    + " ( " + req.getURI() + " )");
+		        })
+		        .body(FreeAstroResponseDTO.class);
 	}
 }
