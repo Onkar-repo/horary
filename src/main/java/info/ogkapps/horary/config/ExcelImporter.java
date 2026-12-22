@@ -1,18 +1,28 @@
 package info.ogkapps.horary.config;
 
 import org.apache.poi.ss.usermodel.*;
+import org.springframework.stereotype.Component;
+
+import jakarta.annotation.PostConstruct;
 
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
+@Component
 public class ExcelImporter {
 
+	public static List<RowRecord> data; 
+	
     public record RowRecord(String number, String start, String end, String lord) {}
 
-    public static List<RowRecord> importSheet(Path excelPath, int sheetIndex) throws Exception {
-        List<RowRecord> rows = new ArrayList<>();
+    @PostConstruct
+    public void importSheet(){
+    	Path excelPath = Path.of("kp_1_to_249_sub_lord_chart-v2.xlsx");
+    	int sheetIndex = 0;
+    	
+    	List<RowRecord> rows = new ArrayList<>();
         DataFormatter formatter = new DataFormatter();
 
         try (InputStream in = Files.newInputStream(excelPath);
@@ -22,7 +32,7 @@ public class ExcelImporter {
             Iterator<Row> rowIterator = sheet.iterator();
 
             if (!rowIterator.hasNext()) {
-                return rows;
+                data = rows;
             }
             rowIterator.next(); // Skip header row
 
@@ -40,20 +50,18 @@ public class ExcelImporter {
                 rows.add(new RowRecord(number, start, end, lord));
             }
         }
-        return rows;
+        catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+        data = rows;
     }
 
-    private static boolean isRowBlank(Row row, DataFormatter formatter) {
+    private boolean isRowBlank(Row row, DataFormatter formatter) {
         for (Cell cell : row) {
             if (!formatter.formatCellValue(cell).trim().isEmpty()) {
                 return false;
             }
         }
         return true;
-    }
-
-    public static void main(String[] args) throws Exception {
-        List<RowRecord> data = importSheet(Path.of("kp_1_to_249_sub_lord_chart-v2.xlsx"), 0);
-        data.forEach(System.out::println);
     }
 }

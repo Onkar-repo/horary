@@ -1,5 +1,7 @@
 package info.ogkapps.horary.service;
 
+import java.time.Instant;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -35,14 +37,14 @@ public class AstroLogicsClientService {
 		
 	}
 
-	public AstroLogicsResponseDTO fetchHorary(int number, String dateTime, double lat, double lon) {
+	public AstroLogicsResponseDTO fetchHorary(int number, Instant datetime, double lat, double lon) {
 
 		LOGGER.info("Firing AstroLogicsAPI to get horary ascendent");
 		return horaryRestClient.get()
 		        .uri(uriBuilder -> uriBuilder
 		                .path("/v1/kp/horary")
 		                .queryParam("number", number)
-		                .queryParam("datetime", dateTime)
+		                .queryParam("datetime", datetime)
 		                .queryParam("lat", lat)
 		                .queryParam("lon", lon)
 		                .build())
