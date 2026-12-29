@@ -43,7 +43,7 @@ public class TimeGuesserService {
 		int MOVE_NATAL_TIME_BY_SECONDS;
 		LOGGER.info(horaryAscendant.toString());
 		LOGGER.info(natalAscendant.toString());
-		//int i = 1;
+		int i = 1;
 		do {
 
 			try {
@@ -61,21 +61,21 @@ public class TimeGuesserService {
 			natalAscendant = new ZodiacDMS("Natal", freeAstroResponseDTO.ascendant().degree());
 			NATAL_ASC_IN_FULL_SECONDS = natalAscendant.getFullSeconds();
 
-			// LOGGER.info("Iteration : " + (i++));
-			// LOGGER.info("HORARY_ASC_IN_FULL_SECONDS : " + HORARY_ASC_IN_FULL_SECONDS);
-			// LOGGER.info("NATAL_ASC_IN_FULL_SECONDS : " + NATAL_ASC_IN_FULL_SECONDS);
+			LOGGER.info("Iteration : " + (i++));
+			LOGGER.info("HORARY_ASC_IN_FULL_SECONDS : " + HORARY_ASC_IN_FULL_SECONDS);
+			LOGGER.info("NATAL_ASC_IN_FULL_SECONDS : " + NATAL_ASC_IN_FULL_SECONDS);
 			DIFFERENCE = HORARY_ASC_IN_FULL_SECONDS - NATAL_ASC_IN_FULL_SECONDS;
-			// LOGGER.info("DIFFERENCE : " + DIFFERENCE);
+			LOGGER.info("DIFFERENCE : " + DIFFERENCE);
 			// LOGGER.info("Ascendant speed : 15 arc seconds in 1 seconds");
 			// LOGGER.info("15 arc seconds : 1 second");
 			// LOGGER.info(DIFFERENCE + " arc seconds : ?");
 			MOVE_NATAL_TIME_BY_SECONDS = DIFFERENCE / 15;
-			// LOGGER.info("MOVE_NATAL_TIME_BY_SECONDS : " + MOVE_NATAL_TIME_BY_SECONDS);
+			LOGGER.info("MOVE_NATAL_TIME_BY_SECONDS : " + MOVE_NATAL_TIME_BY_SECONDS);
 			utcDateTime = utcDateTime.plusSeconds(MOVE_NATAL_TIME_BY_SECONDS);
-			// LOGGER.info("New Natal Time : " + utcDateTime.toString());
-			// LOGGER.info(horaryAscendant.toString());
-			// LOGGER.info(natalAscendant.toString());
-		} while (Math.abs(DIFFERENCE) >= 0);
+			LOGGER.info("New Natal Time : " + utcDateTime.toString());
+			LOGGER.info(horaryAscendant.toString());
+			LOGGER.info(natalAscendant.toString());
+		} while (i < 7);
 		LOGGER.info(natalAscendant.toString());
 		System.out.println(utcDateTime.toString());
 		System.out.println(freeAstroResponseDTO.houses());

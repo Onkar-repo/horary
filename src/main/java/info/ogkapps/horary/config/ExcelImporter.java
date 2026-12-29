@@ -15,7 +15,7 @@ public class ExcelImporter {
 
 	public static List<RowRecord> data; 
 	
-    public record RowRecord(String number, String start, String end, String lord) {}
+    public record RowRecord(Integer number, Double start, Double end, String lord) {}
 
     @PostConstruct
     public void importSheet(){
@@ -42,9 +42,9 @@ public class ExcelImporter {
                     continue;
                 }
 
-                String number = formatter.formatCellValue(row.getCell(0)).trim();
-                String start = formatter.formatCellValue(row.getCell(1)).trim();
-                String end = formatter.formatCellValue(row.getCell(2)).trim();
+                Integer number = Integer.valueOf(formatter.formatCellValue(row.getCell(0)).trim());
+                Double start = Double.valueOf(formatter.formatCellValue(row.getCell(1)).trim());
+                Double end = Double.valueOf(formatter.formatCellValue(row.getCell(2)).trim());
                 String lord = formatter.formatCellValue(row.getCell(3)).trim();
 
                 rows.add(new RowRecord(number, start, end, lord));

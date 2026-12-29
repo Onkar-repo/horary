@@ -1,6 +1,7 @@
 package info.ogkapps.horary.service;
 
 import java.time.Instant;
+import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,9 +13,12 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import info.ogkapps.horary.dto.Ascendant;
 import info.ogkapps.horary.dto.AstroLogicsResponseDTO;
 import info.ogkapps.horary.dto.FreeAstroRequestDTO;
 import info.ogkapps.horary.dto.FreeAstroResponseDTO;
+import info.ogkapps.horary.dto.Houses;
+import info.ogkapps.horary.dto.Planets;
 
 @Service
 public class AstroLogicsClientService {
@@ -67,6 +71,35 @@ public class AstroLogicsClientService {
 	
 	public FreeAstroResponseDTO fetchNatal(FreeAstroRequestDTO freeAstroRequestDTO) {
 		
+		return new FreeAstroResponseDTO(new Ascendant(185.5706, "Libra", 7), 
+				List.of(new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"))
+				, 
+				List.of(new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706),
+						new Houses("Libra", 7, 185.5706)));
+		
+		
+		
+		
+		
+		/*
 		LOGGER.info("Firing FreeAstroAPI to get natal ascendent");	
 		return natalRestClient.post()
 		        .uri("/api/v2/vedic/chart")
@@ -86,5 +119,6 @@ public class AstroLogicsClientService {
 		                    + " ( " + req.getURI() + " )");
 		        })
 		        .body(FreeAstroResponseDTO.class);
+		 */
 	}
 }

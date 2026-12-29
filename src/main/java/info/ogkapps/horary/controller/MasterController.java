@@ -47,7 +47,7 @@ public class MasterController {
 		LOGGER.info("AstroLogicsAPI responded successfully");
 		LOGGER.info("Horary ascendent:" + astroLogicsResponseDTO.data().division().start());
 
-		List<FreeAstroResponseDTO> both = timeGuesserService.findChartFromHorary(83.8889, input.datetime());
+		List<FreeAstroResponseDTO> both = timeGuesserService.findChartFromHorary(astroLogicsResponseDTO.data().division().start(), input.datetime());
 
 		return reportService.getReport(both);
 	}
