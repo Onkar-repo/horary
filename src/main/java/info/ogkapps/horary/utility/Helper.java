@@ -1,11 +1,13 @@
 package info.ogkapps.horary.utility;
 
 import java.util.ArrayList;
+
 import java.util.List;
 import java.util.Map;
 
 import info.ogkapps.horary.config.ExcelImporter;
 import info.ogkapps.horary.config.ExcelImporter.RowRecord;
+import info.ogkapps.horary.dto.Houses;
 import info.ogkapps.horary.dto.Planets;
 
 public class Helper {
@@ -62,4 +64,91 @@ public class Helper {
 		}
 		return hlist;
 	}
+	
+	public static List<Integer> planetSelfList(List<Houses> list, Planets p){
+		
+		List<Integer> selfList = new ArrayList<>(3);
+		selfList.add(p.house());
+
+		String tplanetname = p.name();
+		
+		if (p.name().equalsIgnoreCase("Rahu")) {
+			if (p.signId()==1 || p.signId()==8) {
+				tplanetname = "Mars";
+			}
+			else if (p.signId()==2 || p.signId()==7) {
+				tplanetname = "Venus";
+			}
+			else if (p.signId()==3 || p.signId()==6) {
+				tplanetname = "Mercury";
+			}
+			else if (p.signId()==4) {
+				tplanetname = "Moon";
+			}
+			else if (p.signId()==5) {
+				tplanetname = "Mars";
+			}
+		}
+		
+		
+		
+		switch(tplanetname) {
+		
+		case "Ketu":
+			
+			
+			
+			
+			
+			break;
+		case "Venus":
+			for (Houses house : list) {
+				if (house.signId() == 2 || house.signId()==7) 
+					selfList.add(house.house());
+			}
+			break;
+		case "Sun":
+			for (Houses house : list) {
+				if (house.signId() == 5) 
+					selfList.add(house.house());
+			}
+			break;
+		case "Moon":
+			for (Houses house : list) {
+				if (house.signId() == 4) 
+					selfList.add(house.house());
+			}
+			break;
+		case "Mars":
+			for (Houses house : list) {
+				if (house.signId() == 1 || house.signId()==8) 
+					selfList.add(house.house());
+			}
+			break;
+		case "Rahu":
+			
+			break;
+		case "Jupiter":
+			for (Houses house : list) {
+				if (house.signId() == 9 || house.signId()==12) 
+					selfList.add(house.house());
+			}
+			break;
+		case "Saturn":
+			for (Houses house : list) {
+				if (house.signId() == 10 || house.signId()==11) 
+					selfList.add(house.house());
+			}
+			break;
+		case "Mercury":
+			for (Houses house : list) {
+				if (house.signId() == 3 || house.signId()==6) 
+					selfList.add(house.house());
+			}
+			break;
+			
+		}
+		return null;
+	}
+	
 }

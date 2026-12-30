@@ -72,28 +72,28 @@ public class AstroLogicsClientService {
 	public FreeAstroResponseDTO fetchNatal(FreeAstroRequestDTO freeAstroRequestDTO) {
 		
 		return new FreeAstroResponseDTO(new Ascendant(185.5706, "Libra", 7), 
-				List.of(new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
-						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
-						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
-						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
-						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
-						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
-						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
-						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"),
-						new Planets("Sun", 18.187, "Aries", 1, 18.187, false, "Venus"))
+				List.of(new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"),
+						new Planets("Sun", 18.187, "Aries", 1, 18.187, 1 ,false, "Venus"))
 				, 
-				List.of(new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706),
-						new Houses("Libra", 7, 185.5706)));
+				List.of(new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706),
+						new Houses(1,"Libra", 7, 185.5706)));
 		
 		
 		
